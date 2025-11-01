@@ -1,0 +1,63 @@
+[gd_scene load_steps=6 format=3 uid="uid://4pqund3nukl7"]
+
+[ext_resource type="StyleBox" uid="uid://dflf3017yhj0h" path="res://for_ui_elements.tres" id="1_wtcfe"]
+[ext_resource type="StyleBox" uid="uid://c5yiixpb1y1br" path="res://for_ui_elements_more_dark.tres" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://cjyjpf11qcng" path="res://play_button.gd" id="3_0hol4"]
+[ext_resource type="Script" uid="uid://ci2b2asqqfw4" path="res://quir_button.gd" id="3_epypp"]
+
+[sub_resource type="Theme" id="Theme_0e48y"]
+
+[node name="Node2D" type="Node2D"]
+
+[node name="Play_Button" type="Button" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 520.0
+offset_top = 210.0
+offset_right = 671.0
+offset_bottom = 313.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_0e48y")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 75
+theme_override_styles/normal = ExtResource("1_wtcfe")
+theme_override_styles/pressed = ExtResource("2_0e48y")
+theme_override_styles/hover = ExtResource("2_0e48y")
+theme_override_styles/disabled = ExtResource("2_0e48y")
+theme_override_styles/focus = ExtResource("2_0e48y")
+text = "Play"
+script = ExtResource("3_0hol4")
+
+[node name="Quir_Button" type="Button" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 520.0
+offset_top = 360.0
+offset_right = 671.0
+offset_bottom = 463.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = SubResource("Theme_0e48y")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 75
+theme_override_styles/normal = ExtResource("1_wtcfe")
+theme_override_styles/pressed = ExtResource("2_0e48y")
+theme_override_styles/hover = ExtResource("2_0e48y")
+theme_override_styles/disabled = ExtResource("2_0e48y")
+theme_override_styles/focus = ExtResource("2_0e48y")
+text = "Quit
+"
+script = ExtResource("3_epypp")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+offset = Vector2(576, 324)
+
+[connection signal="pressed" from="Play_Button" to="Play_Button" method="_on_pressed"]
+[connection signal="pressed" from="Quir_Button" to="Quir_Button" method="_on_pressed"]
